@@ -4,7 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import RecipesPage from './pages/recipes';
 import CreatePage from './pages/createRecipe';
 import CookPage from './pages/cooking';
-import MiniPlayer from './components/progressBar';
+import {MiniPlayer} from './components/progressBar';
 import { CssBaseline, Container, ThemeProvider } from '@mui/material';
 import theme from './theme';
 // import { createTheme } from '@mui/material/styles';

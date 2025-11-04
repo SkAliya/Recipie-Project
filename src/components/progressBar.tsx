@@ -1,56 +1,4 @@
-// import { useSelector, useDispatch } from 'react-redux';
-// import type { RootState } from '../app/store';
-// import { Paper, Typography, IconButton, LinearProgress, Stack } from '@mui/material';
-// import PauseIcon from '@mui/icons-material/Pause';
-// import PlayArrowIcon from '@mui/icons-material/PlayArrow';
-// import StopIcon from '@mui/icons-material/Stop';
-// import { pauseSession, resumeSession, stopSession } from '../slices/session/sessionSlice';
-// import { useNavigate, useLocation } from 'react-router-dom';
 
-// export default function MiniPlayer() {
-//   const dispatch = useDispatch();
-//   const navigate = useNavigate();
-//   const { pathname } = useLocation();
-//   const session = useSelector((s: RootState) => s.session);
-//   const recipes = useSelector((s: RootState) => s.recipes.list);
-
-//   if (!session.activeRecipeId) return null;
-//   if (pathname.includes(`/cook/${session.activeRecipeId}`)) return null;
-
-//   const recipe = recipes.find(r => r.id === session.activeRecipeId);
-//   if (!recipe) return null;
-
-//   return (
-//     <Paper
-//       sx={{
-//         position: 'fixed',
-//         bottom: 0,
-//         left: 0,
-//         right: 0,
-//         p: 2,
-//         background: '#fff',
-//         borderTop: '1px solid #ddd',
-//       }}
-//     >
-//       <Stack direction="row" alignItems="center" spacing={2}>
-//         <Typography sx={{ cursor: 'pointer' }} onClick={() => navigate(`/cook/${recipe.id}`)}>
-//           {recipe.title}
-//         </Typography>
-//         <LinearProgress
-//           sx={{ flexGrow: 1 }}
-//           variant="determinate"
-//           value={100 - (session.overallRemainingSec / (recipe.steps.reduce((a, b) => a + b.durationMinutes, 0) * 60)) * 100}
-//         />
-//         {session.isRunning ? (
-//           <IconButton onClick={() => dispatch(pauseSession())}><PauseIcon /></IconButton>
-//         ) : (
-//           <IconButton onClick={() => dispatch(resumeSession())}><PlayArrowIcon /></IconButton>
-//         )}
-//         <IconButton onClick={() => dispatch(stopSession())}><StopIcon /></IconButton>
-//       </Stack>
-//     </Paper>
-//   );
-// }
 import { useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Paper, Typography, IconButton, LinearProgress, Stack } from '@mui/material';
@@ -61,7 +9,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { tick, pauseSession, resumeSession, stopSession } from '../slices/session/sessionSlice';
 import type { RootState } from '../app/store';
 
-export default function MiniPlayer() {
+export function MiniPlayer() {
   // 🧠 All hooks at the top
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -72,7 +20,7 @@ export default function MiniPlayer() {
   // 🧮 Compute data after hooks
   const recipe = recipes?.find((r) => r.id === session.activeRecipeId);
   const totalDuration =
-    recipe?.steps?.reduce((sum, step) => sum + (step.durationMinutes || 0), 0) * 60 || 0;
+  (recipe?.steps?.reduce((sum, step) => sum + (step.durationMinutes ?? 0), 0) ?? 0) * 60;
 
   const progress =
     totalDuration > 0
